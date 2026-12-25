@@ -5,11 +5,38 @@
 @media(max-width:710px){.stats{grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.stats i{position:absolute;width:29px;height:29px;top:auto;bottom:8px;right:12px}.stats svg{width:18px;height:18px}.stats strong{font-size:25px}.stats button{font-size:14px}.wrap{min-height:65px}.logo{font-size:20px}.logo svg{width:32px}.wrap button{padding:6px}.wrap .plain svg{display:none}main{padding-top:18px}h1{font-size:26px}.bar{padding:13px}.bar nav button{padding:8px;font-size:14px}.search,.search input{width:100%}thead{display:none}tbody,table{display:block}tr{display:grid;grid-template-columns:1fr auto;align-items:center;border-top:1px solid #e7ebf2;padding:12px;gap:7px}td,td:first-child{display:block;width:auto;border:0;padding:0;max-width:none}td:first-child{grid-column:1;grid-row:1}td:nth-child(2){grid-column:1;grid-row:2}td:nth-child(3){grid-column:1;grid-row:3}td:nth-child(4){grid-column:2;grid-row:3}td:last-child{grid-column:2;grid-row:1;justify-self:end}td button{padding:6px}.end{padding:12px}.two{grid-template-columns:1fr;gap:0}nav{gap:0}#sample{font-size:12px}}
 @media print{body{background:white}button:not(.stats button),nav,.search,footer,.actions,#sample{display:none!important}.stats{grid-template-columns:repeat(4,1fr)}.stats i{display:none}tr{break-inside:avoid}main{padding:4px}.box{overflow:visible}th,td{padding:10px 6px}}
 .photo{width:44px;height:44px;object-fit:cover;border-radius:9px;flex:none}.preview{width:100px;height:100px;object-fit:contain;border-radius:10px;margin:8px 0} [hidden]{display:none!important}#hint{margin-top:10px;color:#344aa8;font-size:13px}#warranty:read-only{background:#eef2ff}#form label{margin-top:10px}#form input,#form select,#form textarea{padding:8px 10px}#form button.primary{min-height:42px}#form .preview{width:56px;height:56px}#form{overflow-wrap:anywhere}.name div{min-width:0;overflow-wrap:anywhere}dialog{width:min(94%,555px)}@media print{th:last-child,td:last-child{display:none}} </style></head><body>
+<style>
+#gate{display:grid;place-items:center;min-height:100svh;padding:20px;background:radial-gradient(ellipse at 15% 5%,#dfe7ff,transparent 55%),radial-gradient(ellipse at 90% 96%,#d3f5eb,transparent 48%),#f6f8fc}
+#panel{background:white;border-radius:24px;box-shadow:0 18px 65px #26386917;border:1px solid #e0e5f0;padding:32px;width:min(100%,440px);min-width:0}
+#gate .logo{margin-bottom:24px}#gate h1{font-size:28px}
+#gate label{display:block;margin:16px 0 6px;font-size:14px;font-weight:600}
+#gate input{width:100%;height:46px;font-size:16px}
+#gate .primary{width:100%;margin-top:18px;min-height:46px;font-size:16px}
+#gate .plain{color:#384bce;margin:auto}
+#gate small{display:block;border-top:1px solid #e6eaf4;margin-top:10px;padding-top:14px;font-size:13px;color:#52647e}
+#authError{color:#ab2446}#authError:empty{display:none}
+#identity{display:flex;align-items:center;gap:8px;padding:10px 0 0;justify-content:flex-end;color:#465681;font-size:14px}
+#who{overflow-wrap:anywhere}#identity button{padding:5px 12px}
+@media(max-width:500px){#panel{padding:22px}#gate{padding:12px}}
+@media print{#identity{display:none}}
+</style>
+<section id="gate"><div id="panel"><div class="logo"><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="#4353da"/><path d="m9 15 11-6 11 6-11 6z" fill="white"/><path d="m9 21 11 6 11-6M9 27l11 6 11-6" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>ShelfSure</div>
+<h1 id="welcome">Welcome back</h1><p>Track expiry dates and warranties on this browser.</p>
+<form id="auth" method="post">
+<label for="username">Username</label><input id="username" autocomplete="username" maxlength="32" required placeholder="Your shelf username" autocapitalize="none" spellcheck="false">
+<label for="secret">Password</label><input id="secret" type="password" autocomplete="current-password" required maxlength="256" placeholder="Enter your password">
+<div id="repeat" hidden><label for="again">Confirm password</label><input id="again" type="password" autocomplete="new-password" maxlength="256"><p>Use 12+ characters and a unique passphrase. There is no password reset.</p></div>
+<p role="alert" id="authError"></p>
+<button class="primary" id="enter">Log in</button>
+<button class="plain" type="button" id="swap">New here? Create account</button>
+</form><small>Local accounts only. Each shelf is encrypted on this browser. Clearing site data removes accounts and items. Keep a private backup.</small>
+</div></section>
+<div id="app" hidden>
 <header><div class="wrap"><div class="logo"><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="#4353da"/><path d="m9 15 11-6 11 6-11 6z" fill="white"/><path d="m9 21 11 6 11-6M9 27l11 6 11-6" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>ShelfSure</div><div class="actions"><button class="plain" onclick="settings()">Settings</button><button class="primary" onclick="edit()">＋ Add item</button></div></div></header>
-<main><div class="row"><div><h1>My shelf</h1><p id="today"></p></div><span id="sample"></span></div><p id="warn" role="alert"></p>
+<main><div id="identity"><span id="who"></span><button onclick="logout()">Log out</button></div><div class="row"><div><h1>My shelf</h1><p id="today"></p></div><span id="sample"></span></div><p id="warn" role="alert"></p>
 <div class="stats" id="stats"></div>
 <div class="box"><div class="bar row"><nav id="filters"></nav><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input aria-label="Search items" id="query" type="search" placeholder="Search items" oninput="render()"></div></div><div id="list"></div><div class="row end"><small id="count"></small><button class="plain" onclick="print()">Print / Save PDF</button></div></div>
-<footer class="row"><span>Saved in this browser only · Alerts appear when you open ShelfSure.</span><button class="plain" onclick="backup()">Download backup</button></footer></main>
+<footer class="row"><span>Encrypted locally · Backup files are unencrypted · Alerts appear when you open ShelfSure.</span><button class="plain" onclick="backup()">Download backup</button></footer></main>
 <dialog id="modal"></dialog>
 <dialog id="deletion" aria-labelledby="delHeading">
 <h2 id="delHeading">Delete item?</h2>
@@ -17,7 +44,7 @@
 <p role="alert" id="delError" style="color:#ac283e"></p>
 <div class="row"><button autofocus type="button" onclick="document.getElementById('deletion').close()">Cancel</button><button type="button" id="delConfirm" style="background:#bb2344;color:white">Confirm delete</button></div>
 </dialog>
-<script>
+</div><script>
 const $=id=>document.getElementById(id),key='shelfsure-v1',day=86400000
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const iso=d=>d.toISOString().slice(0,10)
@@ -47,11 +74,110 @@ for(let x of d.items){
  if(x && ((x.purchase!==undefined && x.purchase!=='' && !validDate(x.purchase)) || (x.photo!==undefined && (typeof x.photo!=='string' || (x.photo && (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x.photo)||x.photo.length>250000))))))throw Error('Invalid purchase date or photo.');}
 for(let x of d.items)if(!x||typeof x.name!=='string'||!x.name.trim()||x.name.length>80||!['Medicine','Product'].includes(x.type)||typeof x.note!=='string'||x.note.length>250||(!x.expiry&&!x.warranty&&x.mode!=='lifetime')||(x.type==='Medicine'&&!x.expiry)||![x.expiry,x.warranty].every(v=>v===''||validDate(v)))throw Error('Check the item details. Medicines require an expiry date.')}
 let db,filter=0,tab=0
-try{db=JSON.parse(localStorage.getItem(key))||demo();validate(db);localStorage.setItem(key,JSON.stringify(db))}catch{db=demo();$('warn').textContent='Storage unavailable or invalid. Check browser permissions before saving.'}
+const enc=new TextEncoder()
+let session=null,signup=false,busy=false,writing=false
+function storage(){
+ return new Promise((ok,no)=>{
+ const req=indexedDB.open('ShelfSureAccounts',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('vaults')
+ req.onsuccess=()=>ok(req.result)
+ req.onerror=()=>no(Error('Allow site storage and try again.'))
+ })
+}
+async function record(id,next){
+ const conn=await storage()
+ return new Promise((ok,no)=>{
+ const tx=conn.transaction('vaults',next?'readwrite':'readonly'),store=tx.objectStore('vaults'),req=store.get(id)
+ let conflict=false
+ req.onsuccess=()=>{
+ if(!next)return
+ if((req.result?.rev??0)!==next.rev-1){conflict=true;tx.abort();return}
+ store.put(next,id)
+ }
+ tx.oncomplete=()=>{conn.close();ok(req.result)}
+ tx.onabort=()=>{conn.close();no(Error(conflict?'This shelf changed in another tab. Reload and log in again.':'Cannot save. Check free browser storage.'))}
+ })
+}
+async function unlock(password,salt){
+ const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey'])
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+async function persist(s,data){
+ const iv=crypto.getRandomValues(new Uint8Array(12)),rev=s.rev+1
+ const bytes=enc.encode(JSON.stringify(data))
+ if(bytes.length>4000000)throw Error('Shelf exceeds 4 MB. Remove some photos or items.')
+ const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(s.id)},s.k,bytes)
+ await record(s.id,{rev,iv,cipher,salt:s.salt})
+ s.rev=rev
+}
+$('swap').onclick=()=>{
+ signup=!signup
+ $('repeat').hidden=!signup;$('again').required=signup
+ $('secret').autocomplete=signup?'new-password':'current-password'
+ $('secret').placeholder=signup?'At least 12 characters':'Enter your password'
+ $('secret').value=$('again').value=$('authError').textContent=''
+ $('welcome').textContent=signup?'Create your shelf':'Welcome back'
+ $('enter').textContent=signup?'Create account':'Log in'
+ $('swap').textContent=signup?'Already registered? Log in':'New here? Create account'
+ $('username').focus()
+}
+$('auth').onsubmit=async e=>{
+ e.preventDefault()
+ if(busy||session)return
+ busy=true
+ $('swap').disabled=$('enter').disabled=true
+ $('authError').textContent=''
+ const id=$('username').value.trim().toLowerCase(),pw=$('secret').value
+ try{
+ if(!crypto.subtle||!window.indexedDB)throw Error('Open ShelfSure in a modern browser over HTTPS.')
+ if(!/^[a-z0-9_.-]{3,32}$/.test(id))throw Error('Use 3–32 letters A–Z, numbers, dots, dashes or underscores.')
+ if(signup&&(pw.trim().length<12||pw!==$('again').value))throw Error('Check that passwords match and have at least 12 characters.')
+ const old=await record(id)
+ if(signup&&old)throw Error('Username taken on this browser. Log in or choose another.')
+ const salt=old?.salt??crypto.getRandomValues(new Uint8Array(16))
+ const s={id,salt,k:await unlock(pw,salt),rev:old?.rev??0}
+ let data={days:30,sample:false,items:[]}
+ if(signup)await persist(s,data)
+ else{
+ try{
+ const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:old.iv,additionalData:enc.encode(id)},s.k,old.cipher)
+ data=JSON.parse(new TextDecoder().decode(raw))
+ }catch{throw Error('Check your username and password. Accounts work only in the browser where you created them.')}
+ }
+ validate(data);db=data;session=s
+ $('auth').reset();$('who').textContent='Signed in as '+id
+ render();$('gate').hidden=true;$('app').hidden=false
+ }catch(err){$('authError').textContent=err.message}
+ finally{busy=false;$('swap').disabled=$('enter').disabled=false}
+}
+function logout(){
+ session=null;db=null;photoDraft=''
+ $('app').hidden=true
+ location.reload()
+}
+window.addEventListener('pagehide',()=>{$('app').hidden=true;session=null;db=null})
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+async function save(d){
+ if(writing||!session)return false
+ writing=true
+ try{
+ validate(d);await persist(session,d);db=d;filter=tab=0;$('query').value='';$('warn').textContent='';modal.close();render();return true
+ }catch(e){$('error').textContent=e.message;return false}finally{writing=false}
+}
+async function importOld(){
+ if(db.items.length){$('error').textContent='Use an empty shelf to import older items.';return}
+ try{
+ const raw=localStorage.getItem(key)
+ if(!raw)throw Error('No previous shelf found.')
+ const data=JSON.parse(raw);validate(data)
+ if(!confirm('Only continue if this old, unprotected shelf is yours. Import '+data.items.length+' items into '+session.id+'?'))return
+ if(await save(data)&&localStorage.getItem(key)===raw&&confirm('Import saved. Remove the old unencrypted copy from this browser? Your encrypted account will keep the items.'))localStorage.removeItem(key)
+ }catch(e){$('error').textContent=e.message}
+}
 function rows(d,t){return d.items.flatMap((x,id)=>['expiry','warranty'].filter(k=>x[k]||(k==='warranty'&&x.mode==='lifetime')).map(k=>{if(k==='warranty'&&x.mode==='lifetime')return {x,id,k,date:'',n:Infinity,state:4};let n=(Date.parse(x[k])-Date.parse(t))/day;return {x,id,k,date:x[k],n,state:n<0?2:n<=d.days?1:3}})).sort((a,b)=>a.n-b.n||a.id-b.id)}
 const modal=$('modal')
-function save(d){try{validate(d);if(new Blob([JSON.stringify(d)]).size>4000000)throw Error('Shelf exceeds 4 MB. Remove some photos or items.');localStorage.setItem(key,JSON.stringify(d));db=d;filter=tab=0;$('query').value='';$('warn').textContent='';modal.close();render();return true}catch(e){$('error').textContent=e.message;return false}}
 function render(){
+ if(!session)return
  const t=now(),all=rows(db,t),q=$('query').value.trim().toLowerCase()
  $('today').textContent=format(t)+' · Medicine, product & warranty tracker'
  $('sample').textContent=db.sample?'Includes sample items · Manage in Settings':'Personal shelf'
@@ -102,16 +228,9 @@ function removeItem(i){
  if(!target||box.open)return
  $('delMessage').textContent='Remove “'+target.name+'” and all its linked dates, warranty details and photo from this shelf?'
  $('delError').textContent=''
- $('delConfirm').onclick=()=>{
+ $('delConfirm').onclick=async()=>{
    if(!box.open||db.items[i]!==target)return
-   try{
-     const stored=localStorage.getItem(key)
-     if(stored===null||JSON.stringify(JSON.parse(stored))!==JSON.stringify(db)){
-       $('delError').textContent='The shelf changed. Reload and select the item again.'
-       return
-     }
-   }catch(e){$('delError').textContent='Cannot read this shelf. Check browser storage permissions.';return}
-   if(save({...db,items:db.items.filter((_,j)=>j!==i)})){
+   if(await save({...db,items:db.items.filter((_,j)=>j!==i)})){
      box.close()
      $('delConfirm').onclick=null
    }else $('delError').textContent=$('error').textContent
@@ -119,11 +238,13 @@ function removeItem(i){
  box.showModal()
 }
 function settings(){
- openForm('Shelf settings','<label>Upcoming alert window<select id="days">'+[7,14,30,60,90].map(n=>'<option value="'+n+'">'+n+' days</option>').join('')+'</select></label><p>Today and the last day are included. Alerts are shown on this page only.</p><hr><label>Restore a JSON backup<input type="file" id="file" accept=".json"></label><button type="button" onclick="restore()">Restore file</button><p>These actions replace the entire shelf. Download a backup first.</p><div class="row"><button type="button" onclick="resetShelf(true)">Load samples</button><button class="red" type="button" onclick="resetShelf(false)">Clear shelf</button></div>','Save settings','<span></span>',()=>save({...db,days:+$('days').value}))
+ openForm('Shelf settings','<label>Upcoming alert window<select id="days">'+[7,14,30,60,90].map(n=>'<option value="'+n+'">'+n+' days</option>').join('')+'</select></label><p>Today and the last day are included. Alerts are shown on this page only.</p><hr><button type="button" id="legacy" hidden onclick="importOld()">Import old shelf</button><p>Backups contain readable items and photos. Keep them private.</p><label>Restore a JSON backup<input type="file" id="file" accept=".json"></label><button type="button" onclick="restore()">Restore file</button><p>These actions replace the entire shelf. Download a backup first.</p><div class="row"><button type="button" onclick="resetShelf(true)">Load samples</button><button class="red" type="button" onclick="resetShelf(false)">Clear shelf</button></div>','Save settings','<span></span>',()=>save({...db,days:+$('days').value}))
  $('days').value=db.days
+ try{$('legacy').hidden=!localStorage.getItem(key)}catch{}
 }
-function resetShelf(sample){if(confirm('Replace all items in this browser?'))save(sample?demo():{days:db.days,sample:false,items:[]})}
-function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='ShelfSure-'+now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function resetShelf(sample){if(confirm('Replace all items in this account?'))save(sample?demo():{days:db.days,sample:false,items:[]})}
+function backup(){if(!confirm('This backup contains unencrypted records and photos. Save privately?'))return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='ShelfSure-'+session.id+'-'+now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 async function restore(){try{const f=$('file').files[0];if(!f||f.size>4000000)throw Error('Choose a backup up to 4 MB.');let d=JSON.parse(await f.text());validate(d);if(confirm('Replace current items with this backup?'))save(d)}catch(e){$('error').textContent='Choose a valid ShelfSure backup up to 4 MB.'}}
-render();window.addEventListener('focus',render);setInterval(render,60000)
+window.addEventListener('focus',render);setInterval(render,60000)
 </script></body></html>
+
